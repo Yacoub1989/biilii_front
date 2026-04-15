@@ -27,6 +27,16 @@ class _MyAdsScreenState extends State<MyAdsScreen> {
       appBar: AppBar(title: const Text('Mes annonces')),
       body: provider.loading
           ? const Center(child: CircularProgressIndicator())
+          : provider.errorMessage != null
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Text(
+                      'Erreur: ${provider.errorMessage}',
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                )
           : ListView.builder(
               itemCount: provider.myAds.length,
               itemBuilder: (_, index) {

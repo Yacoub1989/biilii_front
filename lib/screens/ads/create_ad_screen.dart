@@ -29,7 +29,10 @@ class _CreateAdScreenState extends State<CreateAdScreen> {
   int cityId = 1;
 
   Future<void> _pickImages() async {
-    final files = await _picker.pickMultiImage();
+    final files = await _picker.pickMultiImage(
+      imageQuality: 80,
+      maxWidth: 1600,
+    );
     if (files.isEmpty) return;
 
     setState(() {
@@ -38,6 +41,7 @@ class _CreateAdScreenState extends State<CreateAdScreen> {
   }
 
   Future<void> _submit() async {
+    final provider = context.read<AdProvider>();
     final ok = await context.read<AdProvider>().createAd(
       categoryId: categoryId,
       cityId: cityId,
@@ -61,7 +65,14 @@ class _CreateAdScreenState extends State<CreateAdScreen> {
       Navigator.pop(context);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Erreur lors de la création')),
+        SnackBar(
+          content: Text(
+            provider.createAdErrorMessage == null ||
+                    provider.createAdErrorMessage!.isEmpty
+                ? 'Erreur lors de la création'
+                : 'Erreur: ${provider.createAdErrorMessage}',
+          ),
+        ),
       );
     }
   }

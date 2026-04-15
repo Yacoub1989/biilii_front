@@ -28,6 +28,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   Future<void> _initSpeech() async {
     final available = await _speech.initialize();
+
     if (!mounted) return;
     setState(() {
       _speechAvailable = available;
@@ -210,6 +211,16 @@ class _SearchScreenState extends State<SearchScreen> {
           Expanded(
             child: provider.loading
                 ? const Center(child: CircularProgressIndicator())
+                : provider.errorMessage != null
+                    ? Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Text(
+                            'Erreur: ${provider.errorMessage}',
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      )
                 : provider.ads.isEmpty
                     ? const Center(child: Text('Aucun résultat'))
                     : ListView.builder(

@@ -130,7 +130,7 @@ class AdService {
     await dio.post(
       '/api/ads/$adId/images',
       data: formData,
-      options: Options(contentType: 'multipart/form-data'),
+      options: Options(contentType: Headers.multipartFormDataContentType),
     );
   }
 
