@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import '../models/ad_model.dart';
 import '../services/ad_service.dart';
+import '../models/search_parse_model.dart';
 
 class AdProvider extends ChangeNotifier {
   final AdService _adService = AdService();
@@ -10,18 +11,11 @@ class AdProvider extends ChangeNotifier {
   List<AdModel> ads = [];
   List<AdModel> myAds = [];
   AdModel? selectedAd;
+  SearchParseModel? parsedSearch;
 
-  Future<void> loadPublicAds() async {
-    try {
-      loading = true;
-      notifyListeners();
+  String searchText = '';
+  bool isListening = false;
 
-      ads = await _adService.getPublicAds();
-    } finally {
-      loading = false;
-      notifyListeners();
-    }
-  }
 
   Future<void> loadAdDetail(int id) async {
     try {
@@ -147,4 +141,59 @@ class AdProvider extends ChangeNotifier {
     await _adService.deleteAd(adId);
     await loadMyAds();
   }
+
+  Future<void> search({
+  String? keyword,
+  int? categoryId,
+  int? cityId,
+  num? minPrice,
+  num? maxPrice,
+}) async {
+  try {
+    loading = true;
+    searchText = keyword ?? '';
+    notifyListeners();
+
+    ads = await _adService.searchAds(
+      keyword: keyword,
+      categoryId: categoryId,
+      cityId: cityId,
+      minPrice: minPrice,
+      maxPrice: maxPrice,
+    );
+  } finally {
+    loading = false;
+    notifyListeners();
+  }
+}
+
+
+Future<void> smartSearch(String query) async {
+  try {
+    loading = true;
+    searchText = query;
+    notifyListeners();
+
+    final response = await _adService.smartSearch(query);
+    parsedSearch = response.parsed;
+    ads = response.results;
+  } finally {
+    loading = false;
+    notifyListeners();
+  }
+}
+
+Future<void> loadPublicAds() async {
+  try {
+    loading = true;
+    parsedSearch = null;
+    notifyListeners();
+
+    ads = await _adService.getPublicAds();
+  } finally {
+    loading = false;
+    notifyListeners();
+  }
+}
+
 }

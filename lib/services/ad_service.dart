@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import '../core/network/dio_client.dart';
 import '../models/ad_model.dart';
+import '../models/smart_search_response_model.dart';
 
 class AdService {
   final DioClient _dioClient = DioClient();
@@ -132,4 +133,43 @@ class AdService {
       options: Options(contentType: 'multipart/form-data'),
     );
   }
+
+  Future<List<AdModel>> searchAds({
+  String? keyword,
+  int? categoryId,
+  int? cityId,
+  num? minPrice,
+  num? maxPrice,
+}) async {
+  final dio = await _dioClient.getDio();
+
+  final response = await dio.get(
+    '/api/public/ads',
+    queryParameters: {
+      if (keyword != null && keyword.trim().isNotEmpty) 'keyword': keyword.trim(),
+      if (categoryId != null) 'categoryId': categoryId,
+      if (cityId != null) 'cityId': cityId,
+      if (minPrice != null) 'minPrice': minPrice,
+      if (maxPrice != null) 'maxPrice': maxPrice,
+    },
+  );
+
+  return (response.data as List<dynamic>)
+      .map((e) => AdModel.fromJson(e))
+      .toList();
+}
+
+Future<SmartSearchResponseModel> smartSearch(String query) async {
+  final dio = await _dioClient.getDio();
+
+  final response = await dio.post(
+    '/api/search/smart',
+    data: {
+      'query': query,
+    },
+  );
+
+  return SmartSearchResponseModel.fromJson(response.data);
+}
+
 }

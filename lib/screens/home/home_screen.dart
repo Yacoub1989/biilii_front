@@ -7,6 +7,7 @@ import '../ads/ad_detail_screen.dart';
 import '../ads/create_ad_screen.dart';
 import '../ads/my_ads_screen.dart';
 import '../auth/login_screen.dart';
+import '../ads/search_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -37,6 +38,15 @@ class _HomeScreenState extends State<HomeScreen> {
                 context,
                 MaterialPageRoute(builder: (_) => const MyAdsScreen()),
               );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.search),
+            onPressed: () {
+              Navigator.push(
+               context,
+               MaterialPageRoute(builder: (_) => const SearchScreen()),
+             );
             },
           ),
           IconButton(
