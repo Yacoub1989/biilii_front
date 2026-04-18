@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "11966071854",
+    "project_id": "biilii",
+    "storage_bucket": "biilii.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:11966071854:android:edd5fcdbae9368e3730bbf",
+        "android_client_info": {
+          "package_name": "com.example.biilii_front"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBjWnHeFAWYe72ORXA6Y3TsOyS-Vd44gOw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
