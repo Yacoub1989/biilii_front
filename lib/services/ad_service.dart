@@ -111,7 +111,7 @@ class AdService {
     await dio.delete('/api/ads/$adId');
   }
 
-  Future<void> uploadImage({
+/*  Future<void> uploadImage({
     required int adId,
     required File file,
     int sortOrder = 0,
@@ -133,6 +133,35 @@ class AdService {
       options: Options(contentType: 'multipart/form-data'),
     );
   }
+
+  */
+
+  Future<void> uploadImage({
+  required int adId,
+  required File file,
+  int sortOrder = 0,
+  bool isCover = false,
+}) async {
+  final dio = await _dioClient.getDio();
+  final fileName = file.path.split('/').last;
+
+  final formData = FormData.fromMap({
+    'file': await MultipartFile.fromFile(
+      file.path,
+      filename: fileName,
+    ),
+    'sortOrder': sortOrder,
+    'isCover': isCover,
+  });
+
+  await dio.post(
+    '/ads/$adId/images',
+    data: formData,
+    options: Options(
+      contentType: 'multipart/form-data',
+    ),
+  );
+}
 
   Future<List<AdModel>> searchAds({
   String? keyword,
