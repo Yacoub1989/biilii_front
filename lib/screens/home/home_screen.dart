@@ -1,3 +1,4 @@
+import 'package:biilii_front/screens/auth/phone_login_screen';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -93,7 +94,7 @@ class _HomeScreenState extends State<HomeScreen> {
         if (!mounted) return;
         await Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (_) => const LoginScreen()),
+          MaterialPageRoute(builder: (_) => const PhoneLoginScreen()),
           (_) => false,
         );
         break;

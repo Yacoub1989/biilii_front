@@ -201,4 +201,28 @@ Future<SmartSearchResponseModel> smartSearch(String query) async {
   return SmartSearchResponseModel.fromJson(response.data);
 }
 
+  Future<void> requestOtp(String phone) async {
+
+    final dio = await _dioClient.getDio();
+    await dio.post(
+      '/api/auth/request-otp',
+      data: {
+        'phone': phone,
+      },
+    );
+  }
+
+  Future<Map<String, dynamic>> verifyOtp(String phone, String code) async {
+    final dio = await _dioClient.getDio();
+    final response = await dio.post(
+      '/api/auth/verify-otp',
+      data: {
+        'phone': phone,
+        'code': code,
+      },
+    );
+
+    return Map<String, dynamic>.from(response.data);
+  }
+
 }

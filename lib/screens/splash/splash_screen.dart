@@ -1,3 +1,4 @@
+import 'package:biilii_front/screens/auth/phone_login_screen';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
@@ -24,7 +25,7 @@ class _SplashScreenState extends State<SplashScreen> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (_) => authProvider.isLoggedIn ? const HomeScreen() : const LoginScreen(),
+          builder: (_) => authProvider.isLoggedIn ? const HomeScreen() : const PhoneLoginScreen(),
         ),
       );
     });
