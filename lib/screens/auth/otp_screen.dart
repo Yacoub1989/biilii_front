@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'auth_api.dart';
+import '../../services/ad_service.dart';
 
 class OtpScreen extends StatefulWidget {
-  final AuthApi authApi;
+  final AdService authApi;
   final String phone;
 
   const OtpScreen({

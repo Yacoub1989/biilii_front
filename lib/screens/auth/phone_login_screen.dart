@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 //import 'auth_api.dart';
 import 'otp_screen.dart';
+import '../../services/ad_service.dart';
 
 class PhoneLoginScreen extends StatefulWidget {
  // final AuthApi authApi;
+ final AdService authApi;
 
-  const PhoneLoginScreen({super.key});
+  const PhoneLoginScreen({super.key,
+  required this.authApi,});
 
   @override
   State<PhoneLoginScreen> createState() => _PhoneLoginScreenState();

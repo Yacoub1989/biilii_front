@@ -1,4 +1,5 @@
-import 'package:biilii_front/screens/auth/phone_login_screen';
+//import 'package:biilii_front/screens/auth/phone_login_screen.dart';
+import '../auth/phone_login_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -8,8 +9,8 @@ import '../../widgets/ad_card.dart';
 import '../ads/ad_detail_screen.dart';
 import '../ads/create_ad_screen.dart';
 import '../ads/my_ads_screen.dart';
-import '../auth/login_screen.dart';
 import '../ads/search_screen.dart';
+
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -94,7 +95,7 @@ class _HomeScreenState extends State<HomeScreen> {
         if (!mounted) return;
         await Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (_) => const PhoneLoginScreen()),
+          MaterialPageRoute(builder: (_) => const PhoneLoginScreen(authApi: context.read<AdService>())),
           (_) => false,
         );
         break;
