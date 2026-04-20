@@ -11,6 +11,7 @@ import '../auth/login_screen.dart';
 import '../ads/search_screen.dart';
 
 import '../../core/auth/auth_guard.dart';
+import '../../core/storage/token_storage.dart';
 import '../../services/auth_api.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -24,7 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
 
   final AuthApi authApi = AuthApi(
-    baseUrl: 'http://localhost:8888/api',
+    baseUrl: 'http://biiliiBackend.eba-phvqmhxm.eu-north-1.elasticbeanstalk.com',
   );
 
   static const List<_HomeCategory> _categories = [
@@ -63,6 +64,13 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+
+Future.microtask(() async {
+    await TokenStorage().clearToken();
+    print('TOKEN CLEARED AU DEMARRAGE');
+  });
+
+
     Future.microtask(() => context.read<AdProvider>().loadPublicAds());
   }
 
