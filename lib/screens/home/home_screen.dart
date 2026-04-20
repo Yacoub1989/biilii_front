@@ -10,6 +10,9 @@ import '../ads/my_ads_screen.dart';
 import '../auth/login_screen.dart';
 import '../ads/search_screen.dart';
 
+import '../../core/auth/auth_guard.dart';
+import '../../services/auth_api.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -19,6 +22,10 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
+
+  final AuthApi authApi = AuthApi(
+    baseUrl: 'http://localhost:8888/api',
+  );
 
   static const List<_HomeCategory> _categories = [
     _HomeCategory(
@@ -80,9 +87,10 @@ class _HomeScreenState extends State<HomeScreen> {
         );
         break;
       case 2:
-        await Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const CreateAdScreen()),
+        await AuthGuard.requireLogin(
+          context: context,
+          destination: const CreateAdScreen(),
+          authApi: authApi,
         );
         break;
       case 3:
@@ -135,9 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               },
                             ),
                             const SizedBox(height: 18),
-                            _SearchBar(
-                              onTap: _openSearch,
-                            ),
+                            _SearchBar(onTap: _openSearch),
                             const SizedBox(height: 20),
                             SizedBox(
                               height: 92,
