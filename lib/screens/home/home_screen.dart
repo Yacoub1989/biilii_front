@@ -65,10 +65,10 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
 
-Future.microtask(() async {
-    await TokenStorage().clearToken();
-    print('TOKEN CLEARED AU DEMARRAGE');
-  });
+ // Future.microtask(() async {
+ //   await TokenStorage().clearToken();
+ //   print('TOKEN CLEARED AU DEMARRAGE');
+//  });
 
 
     Future.microtask(() => context.read<AdProvider>().loadPublicAds());
